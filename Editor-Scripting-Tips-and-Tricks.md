@@ -7,6 +7,7 @@
 - [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
 - [Auto-setup imported assets](#auto-setup-imported-assets)
 - [Get all files in a folder](#get-all-files-in-a-folder)
+- [Browse to a Folder](#browse-to-a-folder)
 
 ## Create default editor in Editor Window
 Create the inspector/editor for an object. 
@@ -142,6 +143,18 @@ private static CatchphraseCategoryData[] GetCategoryDatas(string charName)
 
     return categories.ToArray();
 }
+```
+
+## Browse to a Folder
+[EditorUtility.OpenFolderPanel](https://docs.unity3d.com/ScriptReference/EditorUtility.OpenFolderPanel.html)
+
+```cs
+string path = EditorUtility.OpenFolderPanel("Load png Textures", "", "");
+string[] files = Directory.GetFiles(path);
+
+foreach (string file in files)
+    if (file.EndsWith(".png"))
+        File.Copy(file, EditorApplication.currentScene);
 ```
 
 ---
