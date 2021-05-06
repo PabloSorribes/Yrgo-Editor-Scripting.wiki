@@ -1,4 +1,12 @@
-# Editor Scripting Tips and Tricks
+## Editor Scripting Tips and Tricks
+
+- [Editor Scripting Tips and Tricks](#editor-scripting-tips-and-tricks)
+- [Create default editor in Editor Window](#create-default-editor-in-editor-window)
+- [Tab Buttons](#tab-buttons)
+- [Draw Default Properties, but exclude some of them](#draw-default-properties-but-exclude-some-of-them)
+- [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
+- [Auto-setup imported assets](#auto-setup-imported-assets)
+- [Get all files in a folder](#get-all-files-in-a-folder)
 
 ## Create default editor in Editor Window
 Create the inspector/editor for an object. 
@@ -81,9 +89,6 @@ EditorGUILayout.LayerField()
     }
 ```
 
-
-
-
 ---
 
 ## Auto-setup imported assets
@@ -92,3 +97,51 @@ Use it to setup your models/audio clips/animations/prefabs/etc with any special 
 
 ---
 
+## Get all files in a folder
+
+**How to get all files in a folder:**
+```cs
+// Function that gets the path of every file in the folder that you're looking for
+// Should NOT have a trailing forward slash, else it won't work 
+// eg. "TopFolder/SubFolder" = correct, "TopFolder/SubFolder/" = incorrect
+private static string[] GetAllFilePathsAtFolder(string filter, string folderPath)
+{
+    List<string> filePaths = new List<string>();
+
+    // search for a ScriptObject called CatchphraseCategoryData inside the PhraseDataFolder
+    var guids = AssetDatabase.FindAssets($"{filter}", new string[] { folderPath });
+    foreach (string guid in guids)
+    {
+        string path = AssetDatabase.GUIDToAssetPath(guid);
+        filePaths.Add(path);
+    }
+
+    return filePaths.ToArray();
+}
+```
+
+**Example Implementation:**
+```cs
+// The folder that you wanna search in. Will probably need to be hardcoded, else it can be set by triggering a 
+// "Browse to Folder"-dialog, using EditorUtility.OpenFolderPanel()
+public static string CategoriesDataFolderPath => "Assets/TopFolder/SubFolder";
+
+// Example implementation
+// Here we search for all assets in a folder, filtered by the categoryName (which in this case was the Asset's name).
+// Then we load them with AssetDatabase.LoadAssetAtPath() and return an array of all the found CategoryData ScriptableObject assets.
+private static CatchphraseCategoryData[] GetCategoryDatas(string charName)
+{
+    List<CatchphraseCategoryData> categories = new List<CatchphraseCategoryData>();
+
+    string[] categoryDataFiles = GetAllFilePathsAtFolder(charName, CategoriesDataFolderPath);
+    foreach (var file in categoryDataFiles)
+    {
+        var categoryData = AssetDatabase.LoadAssetAtPath<CatchphraseCategoryData>(file);
+        categories.Add(categoryData);
+    }
+
+    return categories.ToArray();
+}
+```
+
+---
