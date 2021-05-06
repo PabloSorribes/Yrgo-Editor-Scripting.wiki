@@ -41,6 +41,48 @@ GUILayout.EndHorizontal();
  }
 ```
 
+---
+
+## Draw a Tag or Layer Dropdown
+
+[TagField](https://docs.unity3d.com/ScriptReference/EditorGUILayout.TagField.html)  
+[LayerField](https://docs.unity3d.com/ScriptReference/EditorGUILayout.LayerField.html)
+
+```cs
+EditorGUILayout.TagField()
+EditorGUILayout.LayerField()
+```
+
+```cs
+    string tagStr = "";
+    int selectedLayer = 0;
+
+    void OnGUI()
+    {
+        tagStr = EditorGUILayout.TagField("Tag for Objects:", tagStr);
+        if (GUILayout.Button("Set Tag!"))
+            SetTags();
+
+        selectedLayer = EditorGUILayout.LayerField("Layer for Objects:", selectedLayer);
+        if (GUILayout.Button("Set Layer!"))
+            SetLayer();
+    }
+
+    static void SetTags()
+    {
+        foreach (GameObject go in Selection.gameObjects)
+            go.tag = tagStr;
+    }
+
+    static void SetLayer()
+    {
+        foreach (var go in Selection.gameObjects)
+            go.layer = selectedLayer;
+    }
+```
+
+
+
 
 ---
 
