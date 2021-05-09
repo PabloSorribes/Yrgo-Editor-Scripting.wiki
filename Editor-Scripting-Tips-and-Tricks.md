@@ -1,53 +1,235 @@
-## Editor Scripting Tips and Tricks
+# Editor Scripting Tips and Tricks
 
 - [Editor Scripting Tips and Tricks](#editor-scripting-tips-and-tricks)
-- [Create default editor in Editor Window](#create-default-editor-in-editor-window)
-- [Tab Buttons](#tab-buttons)
-- [Draw Default Properties, but exclude some of them](#draw-default-properties-but-exclude-some-of-them)
-- [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
-- [Auto-setup imported assets](#auto-setup-imported-assets)
-- [Get all files in a folder](#get-all-files-in-a-folder)
-- [Browse to a Folder](#browse-to-a-folder)
+- [How to Draw stuff](#how-to-draw-stuff)
+  - [Create default editor in Editor Window](#create-default-editor-in-editor-window)
+  - [Vertical and Horizontal Control Groups (make stuff auto-align vertically vs horizontally)](#vertical-and-horizontal-control-groups-make-stuff-auto-align-vertically-vs-horizontally)
+  - [Toolbar Tab Buttons](#toolbar-tab-buttons)
+  - [Draw a selection grid](#draw-a-selection-grid)
+  - [Draw a ScrollView (add scroll bars)](#draw-a-scrollview-add-scroll-bars)
+  - [Draw Default Properties, but exclude some of them](#draw-default-properties-but-exclude-some-of-them)
+  - [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
+- [Undo](#undo)
+  - [Recording changes to an object (eg. before changing values on a Transform-component or similar)](#recording-changes-to-an-object-eg-before-changing-values-on-a-transform-component-or-similar)
+  - [Manually Perform an Undo or Redo through code](#manually-perform-an-undo-or-redo-through-code)
+  - [Creating / Instantiating an object *with* Undo](#creating--instantiating-an-object-with-undo)
+  - [Deleting an object from the Scene Hierarchy *with* Undo](#deleting-an-object-from-the-scene-hierarchy-with-undo)
+  - [Add a Component *with* Undo](#add-a-component-with-undo)
+  - [Change a Transform's parent *with* Undo](#change-a-transforms-parent-with-undo)
+  - [Saving and recalling an Undo-state](#saving-and-recalling-an-undo-state)
+- [Asset Management and File/Folder Traversal](#asset-management-and-filefolder-traversal)
+  - [Browse to a Folder](#browse-to-a-folder)
+  - [Get all files in a folder](#get-all-files-in-a-folder)
+  - [Auto-setup imported assets](#auto-setup-imported-assets)
+
+# How to Draw stuff
 
 ## Create default editor in Editor Window
 Create the inspector/editor for an object. 
 Can be used to display and modify the object's values from inside an Editor Script
 ```cs
-UnityEditor.Editor.CreateEditor()
+// targetObject could be a ScriptableObject that you've loaded into your Editor Window, or a reference to a gameObject with a MonoBehaviour on, etc. 
+UnityEditor.Editor.CreateEditor(targetObject)
 ```
-
 ---
 
-## Tab Buttons
-Make tab buttons, to flip between different settings/views.
+## Vertical and Horizontal Control Groups (make stuff auto-align vertically vs horizontally)
+Use this to group your elements together and make them auto-layout either vertically or horizontally.
+
+Vertical:
+- [GUILayout.VerticalScope](https://docs.unity3d.com/ScriptReference/GUILayout.VerticalScope.html)
+- [GUILayout.BeginVertical](https://docs.unity3d.com/ScriptReference/GUILayout.BeginVertical.html)
+- [GUILayout.EndVertical](https://docs.unity3d.com/ScriptReference/GUILayout.EndVertical.html)
+
+Horizontal
+- [GUILayout.HorizontalScope](https://docs.unity3d.com/ScriptReference/GUILayout.HorizontalScope.html)
+- [GUILayout.BeginHorizontal](https://docs.unity3d.com/ScriptReference/GUILayout.BeginHorizontal.html)
+- [GUILayout.EndHorizontal](https://docs.unity3d.com/ScriptReference/GUILayout.EndHorizontal.html)
+
+**Vertical Example:**
 ```cs
-GUILayout.BeginHorizontal();
-_selectedToolbar = GUILayout.Toolbar(_selectedToolbar, _toolbarStrings);
-GUILayout.EndHorizontal();
+void OnGUI()
+{
+    // Method 01:
+    // Starts a vertical group
+    GUILayout.BeginVertical("box");
+
+    GUILayout.Button("I'm the top button");
+    GUILayout.Button("I'm the bottom button");
+
+    GUILayout.EndVertical();
+
+
+    // Method 02:
+    // Starts a vertical group
+    using (var verticalScope = new VerticalScope(GUI.skin.box))
+    {
+        GUILayout.Button("I'm the top button");
+        GUILayout.Button("I'm the bottom button");
+    }
+    // The group is now ended
+}
+```
+
+**Horizontal Example:**
+```cs
+void OnGUI()
+{
+    // Method 01:
+    // Starts a Horizontal group
+    GUILayout.BeginHorizontal("box");
+
+    GUILayout.Button("I'm the top button");
+    GUILayout.Button("I'm the bottom button");
+
+    GUILayout.EndHorizontal();
+
+
+    // Method 02:
+    // Starts a Horizontal group
+    using (var horizontalScope = new HorizontalScope(GUI.skin.box))
+    {
+        GUILayout.Button("I'm the top button");
+        GUILayout.Button("I'm the bottom button");
+    }
+    // The group is now ended
+}
+
+
+```
+
+---
+
+## Toolbar Tab Buttons
+Make tab buttons, to flip between different settings/views.
+
+**Showcase:**  
+![EditorGUILayout Toolbar()_Showcase](https://user-images.githubusercontent.com/10932943/117572788-c8010f00-b0d4-11eb-8f83-e1db44eed525.gif)
+
+```cs
+int selectedToolbarIndex = 0;
+string[] toolbarStrings = { "Option 0", "Option 1", "Option 2" };
+
+private void OnGUI()
+{
+    GUILayout.BeginHorizontal();
+    selectedToolbarIndex = GUILayout.Toolbar(selectedToolbarIndex, toolbarStrings);
+    GUILayout.EndHorizontal();
+
+    switch (selectedToolbarIndex)
+    {
+        case 0:
+            EditorGUILayout.TextField($"This is {toolbarStrings[selectedToolbarIndex]}");
+            break;
+        case 1:
+            EditorGUILayout.TextField($"This is {toolbarStrings[selectedToolbarIndex]}");
+            EditorGUILayout.IntField(new GUIContent("This is my sick int: "), 9001);
+            break;
+        case 2:
+            EditorGUILayout.TextField($"This is {toolbarStrings[selectedToolbarIndex]}");
+            EditorGUILayout.FloatField(new GUIContent("This is my sick float: "), 42f);
+            EditorGUILayout.Toggle(new GUIContent("And here's a bool too: "), false);
+            break;
+        default:
+            break;
+    }
+}
 ```
 ---
+
+## Draw a selection grid
+
+![GUILayout SelectionGrid()_Showcase](https://user-images.githubusercontent.com/10932943/117573437-1368ec80-b0d8-11eb-9286-15abefa85033.gif)
+
+```cs
+int selectedGridIndex = 0;
+int elementsOnAxisX = 2;
+string[] gridStrings = {
+    "Option 0",
+    "Option 1",
+    "Option 2",
+    "Option 3",
+    "Option 4",
+    "Option 5",
+    "Option 6",
+    "Option 7",
+};
+
+public void OnGUI()
+{
+    GUILayout.BeginVertical(GUI.skin.box);
+
+    // 'elementsOnAxisX' defines how many grid elements we will fit horizontally before starting a new "line" of grid elements
+    selectedGridIndex = GUILayout.SelectionGrid(selectedGridIndex, gridStrings, elementsOnAxisX);
+    if (GUILayout.Button("Debug selected index"))
+    {
+        Debug.Log($"You chose {gridStrings[selectedGridIndex]}");
+    }
+
+    GUILayout.EndVertical();
+}
+```
+---
+
+## Draw a ScrollView (add scroll bars)
+![GUILayout ScrollViewScope()_Showcase](https://user-images.githubusercontent.com/10932943/117574303-ca676700-b0dc-11eb-848b-e14a0e1b6a9c.gif)
+
+See:
+- [GUILayout.ScrollViewScope()](https://docs.unity3d.com/ScriptReference/GUILayout.ScrollViewScope.html)
+- [BeginScrollView](https://docs.unity3d.com/ScriptReference/GUILayout.BeginScrollView.html)  
+- [EndScrollView](https://docs.unity3d.com/ScriptReference/GUILayout.EndScrollView.html)
+
+```cs
+public void OnGUI()
+{
+    GUILayout.BeginVertical(GUI.skin.box);
+
+    // This will automatically manage creating vertical and horizontal scrollbars for you, as well as calling  
+    using (var scrollViewScope = new GUILayout.ScrollViewScope(scrollPosition, GUILayout.Width(100f), GUILayout.Height(100f)))
+    {
+        scrollPosition = scrollViewScope.scrollPosition;
+
+        GUILayout.Label(longString);
+
+        if (GUILayout.Button("Clear"))
+            longString = "";
+    }
+    
+    GUILayout.EndVertical();
+
+    if (GUILayout.Button("Add More Text"))
+        longString += "\nHere is another line";
+}
+```
+
+--
 
 ## Draw Default Properties, but exclude some of them
 
 [Original Unity Answer](http://answers.unity.com/answers/903590/view.html)
 
-`Editor.DrawPropertiesExcluding(serializedObject, stringArrayOfPropertiesToExclude)`
-
+Function to use:  
 ```cs
- [CustomEditor(typeof(MyClassIDontWantToSeeScriptIn))]
- public class ScriptlessEditor : Editor
- {
-     private static readonly string[] _dontIncludeMe = new string[]{"m_Script"};
-     
-     public override void OnInspectorGUI()
-     {
-         serializedObject.Update();
- 
-         DrawPropertiesExcluding(serializedObject, _dontIncludeMe);
- 
-         serializedObject.ApplyModifiedProperties();
-     }
- }
+Editor.DrawPropertiesExcluding(serializedObject, stringArrayOfPropertiesToExclude)
+```
+
+Example:
+```cs
+[CustomEditor(typeof(MyClassIDontWantToSeeScriptIn))]
+public class ScriptlessEditor : Editor
+{
+    // This will draw an editor normally, but without the default Script-field at the top of the component/scriptable object-asset.
+    private static readonly string[] _dontIncludeMe = new string[]{"m_Script"};
+    
+    public override void OnInspectorGUI()
+    {
+        serializedObject.Update();
+
+        DrawPropertiesExcluding(serializedObject, _dontIncludeMe);
+
+        serializedObject.ApplyModifiedProperties();
+    }
+}
 ```
 
 ---
@@ -62,40 +244,114 @@ EditorGUILayout.TagField()
 EditorGUILayout.LayerField()
 ```
 
+**Showcase:**  
+![EditorGUILayout TagField()_LayerField()_Showcase](https://user-images.githubusercontent.com/10932943/117572962-b1a78300-b0d5-11eb-928e-fd07bca2e534.gif)
+
 ```cs
-    string tagStr = "";
-    int selectedLayer = 0;
+string tagStr = "";
+int selectedLayer = 0;
 
-    void OnGUI()
-    {
-        tagStr = EditorGUILayout.TagField("Tag for Objects:", tagStr);
-        if (GUILayout.Button("Set Tag!"))
-            SetTags();
+void OnGUI()
+{
+    tagStr = EditorGUILayout.TagField("Tag for Objects:", tagStr);
+    if (GUILayout.Button("Set Tag!"))
+        SetTags(tagStr);
 
-        selectedLayer = EditorGUILayout.LayerField("Layer for Objects:", selectedLayer);
-        if (GUILayout.Button("Set Layer!"))
-            SetLayer();
-    }
+    GUILayout.Space(20f);
 
-    static void SetTags()
-    {
-        foreach (GameObject go in Selection.gameObjects)
-            go.tag = tagStr;
-    }
+    selectedLayer = EditorGUILayout.LayerField("Layer for Objects:", selectedLayer);
+    if (GUILayout.Button("Set Layer!"))
+        SetLayer(selectedLayer);
+}
 
-    static void SetLayer()
-    {
-        foreach (var go in Selection.gameObjects)
-            go.layer = selectedLayer;
-    }
+static void SetTags(string tagStr)
+{
+    foreach (GameObject go in Selection.gameObjects)
+        go.tag = tagStr;
+}
+
+static void SetLayer(int selectedLayer)
+{
+    foreach (var go in Selection.gameObjects)
+        go.layer = selectedLayer;
+}
 ```
-
 ---
 
-## Auto-setup imported assets
-[AssetPostprocessor](https://docs.unity3d.com/ScriptReference/AssetPostprocessor.html)
-Use it to setup your models/audio clips/animations/prefabs/etc with any special settings that you like.
+# Undo
+## Recording changes to an object (eg. before changing values on a Transform-component or similar)
 
+Function to use:
+```cs
+UnityEditor.Undo.RecordObject(objectOrComponent, "Undo-operation name");
+```
+
+Example:
+```cs
+// Here we record the values of each transform that we're looping through before changing them. 
+// That way we can Undo the changes, and the changes also get recorded into the scene (so we can save them).
+foreach (Transform trans in Selection.transforms)
+{
+    Undo.RecordObject(trans, $"Changing position of '{trans.name}'");
+    trans.position = new Vector3(100, 100, 100);
+}
+```
+
+## Manually Perform an Undo or Redo through code
+```cs
+Undo.PerformUndo();
+Undo.PerformRedo();
+```
+
+## Creating / Instantiating an object *with* Undo
+```cs
+GameObject instantiatedObject = Instantiate(sourcePrefab, transform);
+UnityEditor.Undo.RegisterCreatedObjectUndo(instantiatedObject, "Created obj");
+```
+
+## Deleting an object from the Scene Hierarchy *with* Undo
+```cs
+UnityEditor.Undo.DestroyObjectImmediate(gameObject);
+```
+
+## Add a Component *with* Undo
+```cs
+// Same as gameObject.AddComponent<TestScript>(), except you need to do it through the Undo-class.
+Undo.AddComponent<TestScript>(targetGameObject);
+```
+
+## Change a Transform's parent *with* Undo
+```cs
+Undo.SetTransformParent(transformToChange, newParentTransform, worldPositionStays: true, "Changed transform parent - Keeping same WorldPosition");
+Undo.SetTransformParent(transformToChange, newParentTransform, worldPositionStays: false, "Changed transform parent - New WorldPosition based on newParentTransform's position");
+```
+
+## Saving and recalling an Undo-state
+
+```cs
+int lastUndoGroupIndex;
+
+// Save the Undo-state like this (ie. before doing a bunch of changes)
+lastUndoGroupIndex = Undo.GetCurrentGroup()
+
+// Revert all Undo-operations back to the Undo-state that you saved before like this
+Undo.RevertAllDownToGroup(lastUndoGroupIndex)
+```
+
+
+# Asset Management and File/Folder Traversal
+
+## Browse to a Folder
+[EditorUtility.OpenFolderPanel](https://docs.unity3d.com/ScriptReference/EditorUtility.OpenFolderPanel.html)
+
+```cs
+string path = EditorUtility.OpenFolderPanel("Load png Textures", "", "");
+string[] files = Directory.GetFiles(path);
+
+foreach (string file in files)
+    if (file.EndsWith(".png"))
+        File.Copy(file, EditorApplication.currentScene);
+```
 ---
 
 ## Get all files in a folder
@@ -144,17 +400,13 @@ private static CatchphraseCategoryData[] GetCategoryDatas(string charName)
     return categories.ToArray();
 }
 ```
+---
 
-## Browse to a Folder
-[EditorUtility.OpenFolderPanel](https://docs.unity3d.com/ScriptReference/EditorUtility.OpenFolderPanel.html)
-
-```cs
-string path = EditorUtility.OpenFolderPanel("Load png Textures", "", "");
-string[] files = Directory.GetFiles(path);
-
-foreach (string file in files)
-    if (file.EndsWith(".png"))
-        File.Copy(file, EditorApplication.currentScene);
-```
+## Auto-setup imported assets
+[AssetPostprocessor](https://docs.unity3d.com/ScriptReference/AssetPostprocessor.html)
+Use it to setup your models/audio clips/animations/prefabs/etc with any special settings that you like.
 
 ---
+
+---
+
