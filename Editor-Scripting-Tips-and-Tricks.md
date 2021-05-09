@@ -415,44 +415,44 @@ using UnityEngine;
 
 public class AudioImportPostprocessor : AssetPostprocessor
 {
-	private static readonly string mainAudioFolderPath = "Assets/Game/Audio/Source";
+    private static readonly string mainAudioFolderPath = "Assets/Game/Audio/Source";
 
-	private static readonly string[] excludedFolderPaths =
-	{
-		$"{mainAudioFolderPath}/Ambience",
-		$"{mainAudioFolderPath}/DebugSounds",
-		$"{mainAudioFolderPath}/Music",
-		$"{mainAudioFolderPath}/SplashScreen",
-	};
+    private static readonly string[] excludedFolderPaths =
+    {
+        $"{mainAudioFolderPath}/Ambience",
+        $"{mainAudioFolderPath}/DebugSounds",
+        $"{mainAudioFolderPath}/Music",
+        $"{mainAudioFolderPath}/SplashScreen",
+    };
 
 
-	/// <summary>
+    /// <summary>
     /// This function will be called on every AudioClip asset that is imported/reimported into the project, that isn't in one of the excludedFolderPaths.
     /// Drawback is that you'll not be able to manually set the settings of an audio clip that isn't inside an Excluded Folder - all settings will revert to whatever you set inside here.
     ///
-	/// Don't rename this method, it seems like Unity is using Reflection for this to work.
-	/// </summary>
-	void OnPreprocessAudio()
-	{
+    /// Don't rename this method, it seems like Unity is using Reflection for this to work.
+    /// </summary>
+    void OnPreprocessAudio()
+    {
         // Cast the provided "assetImporter" to an AudioImporter
-		AudioImporter audioImporter = (AudioImporter)assetImporter;
+        AudioImporter audioImporter = (AudioImporter)assetImporter;
 
-		//Check if the asset is in any of the excluded folders. If so, don't do anything with it.
-		if (excludedFolderPaths.Any(p => audioImporter.assetPath.Contains(p)))
-		{
-			Debug.Log($"Asset at path '{audioImporter.assetPath}' is in an 'Excluded Folder'. Will not apply special default settings to it.");
-			return;
-		}
+        //Check if the asset is in any of the excluded folders. If so, don't do anything with it.
+        if (excludedFolderPaths.Any(p => audioImporter.assetPath.Contains(p)))
+        {
+            Debug.Log($"Asset at path '{audioImporter.assetPath}' is in an 'Excluded Folder'. Will not apply special default settings to it.");
+            return;
+        }
 
         // Set the settings that all of your audio files in these folders should have. 
-		audioImporter.loadInBackground = true;
-		audioImporter.preloadAudioData = false;
+        audioImporter.loadInBackground = true;
+        audioImporter.preloadAudioData = false;
 
         // How to set the sample settings for an imported audio clip.
-		AudioImporterSampleSettings sampleSettings = audioImporter.defaultSampleSettings;
-		sampleSettings.loadType = AudioClipLoadType.DecompressOnLoad;
-		audioImporter.defaultSampleSettings = sampleSettings;
-	}
+        AudioImporterSampleSettings sampleSettings = audioImporter.defaultSampleSettings;
+        sampleSettings.loadType = AudioClipLoadType.DecompressOnLoad;
+        audioImporter.defaultSampleSettings = sampleSettings;
+    }
 }
 ```
 ---
