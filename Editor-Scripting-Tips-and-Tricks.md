@@ -3,6 +3,7 @@
 - [Editor Scripting Tips and Tricks](#editor-scripting-tips-and-tricks)
 - [How to Draw stuff](#how-to-draw-stuff)
   - [Create default editor in Editor Window](#create-default-editor-in-editor-window)
+  - [Add space between elements of you GUI](#add-space-between-elements-of-you-gui)
   - [Vertical and Horizontal Control Groups (make stuff auto-align vertically vs horizontally)](#vertical-and-horizontal-control-groups-make-stuff-auto-align-vertically-vs-horizontally)
   - [Toolbar Tab Buttons](#toolbar-tab-buttons)
   - [Draw a selection grid](#draw-a-selection-grid)
@@ -21,6 +22,9 @@
   - [Browse to a Folder](#browse-to-a-folder)
   - [Get all files in a folder](#get-all-files-in-a-folder)
   - [Auto-setup imported assets](#auto-setup-imported-assets)
+- [Editor Window - Tips and Tricks](#editor-window---tips-and-tricks)
+  - [Editor Window Links](#editor-window-links)
+  - [Ensure that your window gets repainted / updated even when not hovering over it](#ensure-that-your-window-gets-repainted--updated-even-when-not-hovering-over-it)
 
 # How to Draw stuff
 
@@ -31,6 +35,29 @@ Can be used to display and modify the object's values from inside an Editor Scri
 // targetObject could be a ScriptableObject that you've loaded into your Editor Window, or a reference to a gameObject with a MonoBehaviour on, etc. 
 UnityEditor.Editor.CreateEditor(targetObject)
 ```
+---
+
+## Add space between elements of you GUI
+Useful for spacing out different elements and make your GUI easier to use.
+
+```cs
+// Creates a space of 20 pixels, either vertically or horizontally depending on if you're in a Vertical / Horizontal Control Group. 
+GUILayout.Space(20f);
+
+// Creates a space of 5f pixels.
+EditorGUILayout.Space();
+
+// Creates a space of 20 pixels, either vertically or horizontally depending on if you're in a Vertical / Horizontal Control Group. 
+// Seems to work the same as GUILayout.Space(float pixels)
+EditorGUILayout.Space(20f);
+
+// Expand = true → seems to make the space be at least as big as as what you've sent in (in this case 20f), but if there's space left, it will expand to fill out that with space.
+// Expand = true is the default, ie. `EditorGUILayout.Space();` and `EditorGUILayout.Space(float pixels);` are internally setting it to true. 
+// It's pretty unclear what the difference is between expand true/false since there's no documentation on this overload method. So just try it out, if you like lol.
+EditorGUILayout.Space(20f, expand: true);
+EditorGUILayout.Space(20f, expand: false);
+```
+
 ---
 
 ## Vertical and Horizontal Control Groups (make stuff auto-align vertically vs horizontally)
@@ -79,8 +106,8 @@ void OnGUI()
     // Starts a Horizontal group
     GUILayout.BeginHorizontal("box");
 
-    GUILayout.Button("I'm the top button");
-    GUILayout.Button("I'm the bottom button");
+    GUILayout.Button("I'm the left button");
+    GUILayout.Button("I'm the right button");
 
     GUILayout.EndHorizontal();
 
@@ -89,8 +116,8 @@ void OnGUI()
     // Starts a Horizontal group
     using (var horizontalScope = new HorizontalScope(GUI.skin.box))
     {
-        GUILayout.Button("I'm the top button");
-        GUILayout.Button("I'm the bottom button");
+        GUILayout.Button("I'm the left button");
+        GUILayout.Button("I'm the right button");
     }
     // The group is now ended
 }
@@ -456,6 +483,24 @@ public class AudioImportPostprocessor : AssetPostprocessor
 }
 ```
 ---
+# Editor Window - Tips and Tricks
+## Editor Window Links
+- [EditorWindow Script Reference](https://docs.unity3d.com/ScriptReference/EditorWindow.html)
 
+## Ensure that your window gets repainted / updated even when not hovering over it
+Editor Windows will not update / repaint their layout until you're hovering with the mouse over them (cause then `OnGUI()` is called).
+But sometimes you'll want the window to update directly when you hit Undo/Redo or do something else that's "outside" of your editor window.
+
+That's when you can use the built-in function [`OnInspectorUpdate()`](https://docs.unity3d.com/ScriptReference/EditorWindow.OnInspectorUpdate.html), which acts more like a "normal" `Update()` (but is called 10 times / second) to manually repaint your Editor Window using [`EditorWindow.Repaint()`](https://docs.unity3d.com/ScriptReference/EditorWindow.Repaint.html). If you're building a CustomInspector, then you'd use [`Editor.Repaint()`](https://docs.unity3d.com/ScriptReference/Editor.Repaint.html) instead.
+
+Apparently this method is called less times than OnGUI or Update(), according to a comment in the example code in the [documentation page](https://docs.unity3d.com/ScriptReference/EditorWindow.OnInspectorUpdate.html). Not sure how true that is tho, since I haven't read it anywhere else.
+
+```cs
+private void OnInspectorUpdate()
+{
+    // Where "this" is an EditorWindow or a CustomEditor.
+    this.Repaint();
+}
+```
 ---
 
