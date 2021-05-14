@@ -8,6 +8,7 @@
   - [Toolbar Tab Buttons](#toolbar-tab-buttons)
   - [Draw a selection grid](#draw-a-selection-grid)
   - [Draw a ScrollView (add scroll bars)](#draw-a-scrollview-add-scroll-bars)
+  - [Draw a collapsible Inspector Titlebar](#draw-a-collapsible-inspector-titlebar)
   - [Draw Default Properties, but exclude some of them](#draw-default-properties-but-exclude-some-of-them)
   - [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
 - [Undo](#undo)
@@ -228,8 +229,48 @@ public void OnGUI()
         longString += "\nHere is another line";
 }
 ```
+---
 
---
+## Draw a collapsible Inspector Titlebar 
+![InspectorTitlebar Image from Unity](https://docs.unity3d.com/StaticFiles/ScriptRefImages/InspectorTitlebarUsage.png)
+
+Draw a Titlebar like the ones that exist for all components (Transform, custom scripts, etc)
+- Documentation: [EditorGUILayout.InspectorTitlebar](https://docs.unity3d.com/ScriptReference/EditorGUILayout.InspectorTitlebar.html)
+
+**Example:**
+
+![EditorGUILayout InspectorTitlebar()_Showcase](https://user-images.githubusercontent.com/10932943/118256933-5814cf00-b4ae-11eb-95c8-adf2a62cf0e2.gif)
+
+```cs
+// Have a persistent bool variable to keep track of the expanded state of the Inspector Titlebar
+bool foldState = true;
+
+OnGUI()
+{
+    // Quick Fix - we won't draw anything at all if there isn't anything selected. 
+    // You'll probably want to do something more sophisticated here tho.
+    if (Selection.activeGameObject == null)
+        return;
+
+    // Draw an Inspector Titlebar with the style for Transforms.
+    foldState = EditorGUILayout.InspectorTitlebar(foldState, Selection.activeTransform);
+
+    // These controls will only show if the user has expanded the InspectorTitlebar (by clicking on it).
+    if (foldState)
+    {
+        EditorGUILayout.Toggle("Bool Toggle: ", false);
+        EditorGUILayout.TextField("StringField: ", "HardCoded String");
+
+        if (GUILayout.Button("Some Button"))
+        {
+            Debug.Log("Button did stuff!");
+        }
+    }
+}
+
+```
+
+---
 
 ## Draw Default Properties, but exclude some of them
 
