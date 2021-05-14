@@ -242,18 +242,39 @@ Draw a Titlebar like the ones that exist for all components (Transform, custom s
 ![EditorGUILayout InspectorTitlebar()_Showcase](https://user-images.githubusercontent.com/10932943/118256933-5814cf00-b4ae-11eb-95c8-adf2a62cf0e2.gif)
 
 ```cs
+private SerializedObject windowSerializedObject = null;
+private SerializedProperty gameObjectProp = null;
+
+[SerializeField]
+private GameObject gameObjectField = null;
+
+private void OnEnable()
+{
+    windowSerializedObject = new SerializedObject(this);
+    gameObjectProp = windowSerializedObject.FindProperty(nameof(gameObjectField));
+}
+
 // Have a persistent bool variable to keep track of the expanded state of the Inspector Titlebar
 bool foldState = true;
-
 OnGUI()
 {
+    // Always run serializedObject.Update() at the start of a GUI update 
+    windowSerializedObject.Update();
+
+    // Draw the GameObject Field
+    EditorGUILayout.PropertyField(gameObjectProp);
+    
     // Quick Fix - we won't draw anything at all if there isn't anything selected. 
     // You'll probably want to do something more sophisticated here tho.
-    if (Selection.activeGameObject == null)
+    if (gameObjectField == null)
+    {
+        // Ensure that the Window will update even when we early-out here.
+        windowSerializedObject.ApplyModifiedProperties();
         return;
+    }
 
     // Draw an Inspector Titlebar with the style for Transforms.
-    foldState = EditorGUILayout.InspectorTitlebar(foldState, Selection.activeTransform);
+    foldState = EditorGUILayout.InspectorTitlebar(foldState, gameObjectField.transform);
 
     // These controls will only show if the user has expanded the InspectorTitlebar (by clicking on it).
     if (foldState)
@@ -266,6 +287,9 @@ OnGUI()
             Debug.Log("Button did stuff!");
         }
     }
+
+    // Allows undo on the editor window's properties. 
+    windowSerializedObject.ApplyModifiedProperties();
 }
 
 ```
