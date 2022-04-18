@@ -745,6 +745,11 @@ Use variable's and classe's name for your property strings → if you update (ie
 
 ## General links for Editor Scripting
 
+- Jonatan Johansson - Unity Editor Utilities
+  *   Some free useful tools made by one of the students from GP20.
+  *   Check them out, they're pretty cool!  
+  *   [Jonatan Johansson - Unity Editor Utilities](https://github.com/smeas/Unity-Editor-Utilities) 
+
 - Editor Scripting for n00bs
   *   Video tutorial/talk on how to write your own Gizmos and a bunch of other useful stuff.
   *   Video starts at the Gizmo-stuff: [https://youtu.be/9bHzTDIJX_Q?t=400](https://youtu.be/9bHzTDIJX_Q?t=400)
