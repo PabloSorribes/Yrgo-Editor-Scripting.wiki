@@ -9,7 +9,7 @@ contact@pablosorribes.com
 https://pablosorribes.com  
 
 
-[Link to PowerPoint Presentation](https://drive.google.com/file/d/1oJJfbenNUYuvIdMXONzascSeA3PWbY-e/view?usp=sharing)
+[Link to PowerPoint Presentation](https://docs.google.com/presentation/d/1PFvphBxNjQpre9ufNBpNVTpWQGSOBk9U/edit?usp=sharing&ouid=118257683380720384505&rtpof=true&sd=true)
 
 > **Note:** *Part of this lesson is still waiting for english translation. Text is Swedish are marked with cursive for now.*
 
