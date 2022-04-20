@@ -70,9 +70,7 @@ https://pablosorribes.com
   - [“typeof()” and “nameof()”](#typeof-and-nameof)
       - [typeof()](#typeof)
       - [nameof()](#nameof)
-- [Resources from the Lesson](#resources-from-the-lesson)
-  - [Example Scripts & GIFs used during the Lesson](#example-scripts--gifs-used-during-the-lesson)
-  - [General links for Editor Scripting](#general-links-for-editor-scripting)
+- [Extra Resources for Editor Scripting](#extra-resources-for-editor-scripting)
 - [Paalo Bonus Goodies](#paalo-bonus-goodies)
   - [EditorGUIHelper](#editorguihelper)
   - [GameObjectExtensions](#gameobjectextensions)
@@ -734,61 +732,52 @@ Use variable's and classe's name for your property strings → if you update (ie
 
 ---
 
-# Resources from the Lesson
-## Example Scripts & GIFs used during the Lesson
+# Extra Resources for Editor Scripting
 
-
-- [Power Point Presentation](https://drive.google.com/open?id=19g0gLdQRyZTzn9pg3W8q0sYI8MSMSUMp)
-- [Code Examples](https://drive.google.com/open?id=1X4Tw9u2fMJNo2YAkwrVxaMzjzS-TbHeQ)
-- [GIFs-folder](https://drive.google.com/open?id=1O_KrePs4vI_KyTxNlZlmnkK6ZvgIIyoi)
-
-
-## General links for Editor Scripting
-
-**- Jonatan Johansson - Unity Editor Utilities**
+**Jonatan Johansson - Unity Editor Utilities**
   *   Some free useful tools made by one of the students from GP20.
   *   Check them out, they're pretty cool!  
   *   [Jonatan Johansson - Unity Editor Utilities](https://github.com/smeas/Unity-Editor-Utilities) 
 
-**- Editor Scripting for n00bs**
+**Editor Scripting for n00bs**
   *   Video tutorial/talk on how to write your own Gizmos and a bunch of other useful stuff.
   *   Video starts at the Gizmo-stuff: [https://youtu.be/9bHzTDIJX_Q?t=400](https://youtu.be/9bHzTDIJX_Q?t=400)
   *   Entire source code: [http://letscodegames.com/](http://letscodegames.com/)
 
 
-**- Menu Item: Menu Index Position / Priority**
+**Menu Item: Menu Index Position / Priority**
   *   Unity Menu Items Priority List - Guide to Extending Unity Editor’s Menus
   *   Gives a great and thorough overview on where the different Built-in Menu Items are, what their index is and how you can add your own Menu Items before/after the built-in ones.
   *   [Extending Unity Editors Menus](https://blog.redbluegames.com/guide-to-extending-unity-editors-menus-b2de47a746db)
 
 
-**- How to Make a Custom Editor Window in Unity**
+**How to Make a Custom Editor Window in Unity**
   *   Text Tutorial by “The Knights of Unity”, for IMGUI.
   *   Has code examples and a unitypackage to download with all the required scripts etc.
   *   [The Knights of Unity - Custom Unity Editor Window](https://blog.theknightsofunity.com/custom-unity-editor-window/)
 
 
-**- How to Add Your Own Tools to Unity’s Editor**
+**How to Add Your Own Tools to Unity’s Editor**
   *   Creating an editor window, and a color picker whose selection we'll use to draw a grid. We'll also be able to create and delete objects, snapped to this grid, and undo such actions.
   *   [How to add your own tools to Unitys editor](https://code.tutsplus.com/tutorials/how-to-add-your-own-tools-to-unitys-editor--active-10047)
 
 
-**- Editor Scripting - Official Unity Tutorial**
+**Editor Scripting - Official Unity Tutorial**
   *   Covers the basics of editor scripting, including building custom inspectors, gizmos, and other Editor windows.
   *   [Unity Learn - Editor Scripting](https://learn.unity.com/tutorial/editor-scripting#)
 
 
-**- Creating Basic Editor Tools**
+**Creating Basic Editor Tools**
   *   Basics of editor scripting, with a focus on creating tools which improve workflow for programmers, as well as for artists and level designers. We'll create simple tools to optimize the asset import workflow and to help place objects in your scene.
   *   [Unity Learn - Creating Basic Editor Tools](https://learn.unity.com/tutorial/creating-basic-editor-tools#)
 
 
-**- How to Handle Persistent Data for Custom Editor Tools in Unity**
+**How to Handle Persistent Data for Custom Editor Tools in Unity**
   *   Medium-length blog post on how to save data for your Editor Tools
   *   [How to handle data for custom editor tools in Unity](https://blog.redbluegames.com/how-to-handle-data-for-custom-editor-tools-in-unity-6b85e9e17715)
 
 
-**- Github repo for “How to Handle Persistent Data for Custom Editor Tools in Unity”**
+**Github repo for “How to Handle Persistent Data for Custom Editor Tools in Unity”**
   *   Check out _“AssetDatabaseUtility.cs”_ and _“ScriptableObjectUtility.cs”_ for nifty helper functions when loading assets from Resources.
   *   Also shows how to build an Editor Window for creating new objects based on presets. (Window > Primitive Creator)
   *   [https://github.com/PabloSorribes/unity-custom-tool-example](https://github.com/PabloSorribes/unity-custom-tool-example)
