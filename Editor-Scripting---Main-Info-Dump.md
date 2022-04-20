@@ -71,14 +71,15 @@ https://pablosorribes.com
       - [typeof()](#typeof)
       - [nameof()](#nameof)
 - [Extra Resources for Editor Scripting](#extra-resources-for-editor-scripting)
-- [Paalo Bonus Goodies](#paalo-bonus-goodies)
-  - [EditorGUIHelper](#editorguihelper)
-  - [GameObjectExtensions](#gameobjectextensions)
-  - [StringExtensions](#stringextensions)
-  - [HelperMethods](#helpermethods)
-  - [Editor Scene Hierarchy Traversal - Scene Traversal API](#editor-scene-hierarchy-traversal---scene-traversal-api)
-  - [SerializedPropertyExtensions](#serializedpropertyextensions)
-- [UI Elements](#ui-elements)
+  - [UI Elements](#ui-elements)
+  - [Misc links with extra learning materials](#misc-links-with-extra-learning-materials)
+  - [Pablo's Bonus Goodies](#pablos-bonus-goodies)
+    - [EditorGUIHelper](#editorguihelper)
+    - [GameObjectExtensions](#gameobjectextensions)
+    - [StringExtensions](#stringextensions)
+    - [HelperMethods](#helpermethods)
+    - [Editor Scene Hierarchy Traversal - Scene Traversal API](#editor-scene-hierarchy-traversal---scene-traversal-api)
+    - [SerializedPropertyExtensions](#serializedpropertyextensions)
 
 ---
 
@@ -731,9 +732,22 @@ Used when casting etc. In this context it is mostly used for defining the Monobe
 Use variable's and classe's name for your property strings → if you update (ie. rename) the variabelname, the UI will update automatically and you avoid errors. Good while developing and debugging a plugin.
 
 ---
+---
 
 # Extra Resources for Editor Scripting
 
+## UI Elements
+
+- UIElements in Unity 2019.1 - [Quick Rundown of UI Elements](https://youtu.be/GSRVI1HqlF4)
+- Customize the Unity Editor with UIElements! - [Short Tutorial / Showcase](https://youtu.be/CZ39btQ0XlE)
+- What’s new with UIElements in 2019.1 - [Official Unity Blog post on UIElements](https://blogs.unity3d.com/2019/04/23/whats-new-with-uielements-in-2019-1/)
+  *   Contains some code snippets that are handy to have.
+- UIElements, a new UI system for the editor - Unite LA - [Live coding session](https://youtu.be/MNNURw0LeoQ)
+  *   A talk / live coding session for implementing the same system with IMGUI vs UIElements
+
+---
+
+## Misc links with extra learning materials
 **Jonatan Johansson - Unity Editor Utilities**
   *   Some free useful tools made by one of the students from GP20.
   *   Check them out, they're pretty cool!  
@@ -785,11 +799,17 @@ Use variable's and classe's name for your property strings → if you update (ie
 
 ---
 
-# Paalo Bonus Goodies
-Folder with all the Goodies:
+## Pablo's Bonus Goodies
+- **Folder with all the Goodies:** \
 [Google Drive Folder](https://drive.google.com/open?id=1edSI_Yh7CMYIZMRiILdDGDaiKnPZqN-6).
 
-## EditorGUIHelper
+- **Pablo's Unity Misc Tools:** \
+[Git-repo](https://github.com/PabloSorribes/com.paalo.unity-misc-tools)
+
+- **Pablo's Unity Audio Tools:** \
+[Git-repo](https://github.com/PabloSorribes/com.paalo.unity-audio-tools)
+
+### EditorGUIHelper
 
 Contains helper methods for common (and tedious) operations when writing IMGUI-code.
 
@@ -797,16 +817,16 @@ Most common ones:
 *   `CalculateLabelWidth()` - Useful for setting bool-toggles (and other controls) right at the end of the label text.
 *   `ResetIndent()` - Useful for when you’ve been messing around with the indentation level. Avoids you having to store the original indentation level somewhere and remember to reassign it.
 
-## GameObjectExtensions
+### GameObjectExtensions
 *   Extensions for getting if a gameObject is a prefab directly and other helpful stuff
 
-## StringExtensions
+### StringExtensions
 *   How to strip a SubString
 
-## HelperMethods
+### HelperMethods
 *   Class containing methods for doing SmoothStep with different Vector-types, as well as other helpful stuff.
 
-## Editor Scene Hierarchy Traversal - Scene Traversal API
+### Editor Scene Hierarchy Traversal - Scene Traversal API
 
 Really helpful functions and sorters for traversing the scene hierarchy. I’ve added some extra sorters for:
 
@@ -817,17 +837,8 @@ Really helpful functions and sorters for traversing the scene hierarchy. I’ve 
 *   **Source:** [https://github.com/Real-Serious-Games/Unity-Scene-Traversal-Examples](https://github.com/Real-Serious-Games/Unity-Scene-Traversal-Examples)
 *   **Article:** [https://www.what-could-possibly-go-wrong.com/scene-traversal-recipes-for-unity/](https://www.what-could-possibly-go-wrong.com/scene-traversal-recipes-for-unity/)
 
-## SerializedPropertyExtensions
+### SerializedPropertyExtensions
 *   Extension class for SerializedProperties
 *   See also: [http://answers.unity3d.com/questions/627090/convert-serializedproperty-to-custom-class.html](http://answers.unity3d.com/questions/627090/convert-serializedproperty-to-custom-class.html)
 
 ---
-
-# UI Elements
-
-- UIElements in Unity 2019.1 - [Quick Rundown of UI Elements](https://youtu.be/GSRVI1HqlF4)
-- Customize the Unity Editor with UIElements! - [Short Tutorial / Showcase](https://youtu.be/CZ39btQ0XlE)
-- What’s new with UIElements in 2019.1 - [Official Unity Blog post on UIElements](https://blogs.unity3d.com/2019/04/23/whats-new-with-uielements-in-2019-1/)
-  *   Contains some code snippets that are handy to have.
-- UIElements, a new UI system for the editor - Unite LA - [Live coding session](https://youtu.be/MNNURw0LeoQ)
-  *   A talk / live coding session for implementing the same system with IMGUI vs UIElements
