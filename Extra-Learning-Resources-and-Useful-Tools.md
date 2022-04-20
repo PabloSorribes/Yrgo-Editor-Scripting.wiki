@@ -1,0 +1,1 @@
+Here's a collection of links to some useful learning material and free tools which you can use and learn from while doing your editor tools, both now and in the future!
