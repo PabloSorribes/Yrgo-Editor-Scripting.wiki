@@ -85,7 +85,7 @@ https://pablosorribes.com
 ---
 
 ## Introduction
-Editor Scripting is all about extending and improving the editor to make it more useful stuff. Some examples include:
+Editor Scripting is all about extending and improving the editor to make it do more useful stuff. Some examples include:
 
 - Adding buttons that calls functions for automated processes.
 - Customization for UI and how your components look.
@@ -94,9 +94,9 @@ Editor Scripting is all about extending and improving the editor to make it more
 - Debug-tools for the Scene View.
 - Basically anything.
 
-*Så oftast används det för att optimera och automatisera vissa arbetsprocesser, och på så vis kan man undvika att mänskliga fel/faktorer råkar sabba en del utav, exempelvis, processen man har för att importera 3D-modeller (eller whatevs) i Unity.*
+Usually it's used to optimize and the automate workflows of your team during the development process. That way you can avoid human errors in your workflow and speed up different implementation processes, like eg. the process of importing a 3D-model into Unity, setting up audioclips, changing the level layouts, visualize how your different DataAssets work together, etc.
 
-*Om man automatiserar allting med editor scripts så sparar man tid down the line, och saker blir mer konsistenta i ditt projekt, vilket gör det lättare att navigera, osv*
+If you spend time automating your workflow with Editor Scripts you will save loads of time down the line. The production of assets etc will also be more consistent, which will make it easier to navigate the project. It allows for rapid changes to assets/levels/prefabs which gives you more time to do some actual development on the project. 
 
 Here are a few examples of things that can be made with editor scripting:
 
