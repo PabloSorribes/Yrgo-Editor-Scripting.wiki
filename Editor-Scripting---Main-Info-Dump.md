@@ -130,20 +130,29 @@ Ok, let’s go over the basics. What’s needed for writing Editor Code?
 ```
 
 ### Menu Items
-Commands for calling on your static methods, eg. a method used for calling/instantiating your Editor Window. It is also used for the right-click menus both in the Hierarchy `GameObject/YourTool` and in Assets `Assets/YourTool`.
+They are used to create commands for calling on your static methods, eg. a method used for calling/instantiating your Editor Window. They are created by adding a "menu item path" into the `itemName`-parameter.
 
-#### Menu Index Position / Priority
-- Where your button/option will be displayed based on its index.
-- How Unity's index system works: [Guide to Extending Unity Editor’s Menus](https://blog.redbluegames.com/guide-to-extending-unity-editors-menus-b2de47a746db)
-- If you want a command in the right click menu, it should go in `GameObject/YourCompanyFolder/YourToolName`
+It is also used for the right-click menus both in the Hierarchy and in the Project Window.
+- **Hierarchy Window:** \
+`GameObject/YourCompanyFolder/YourToolName`
+
+- **Project Window:** \
+`Assets/YourCompanyFolder/YourToolName`.
 
 ```C#
-[MenuItem(itemName: “GameObject/MyRightClickOption”, priority = -100, validate = false)]
+[MenuItem(itemName: “GameObject/MyRightClickOption_InTheHierarchy”, priority = -100, validate = false)]
 private static void FunctionCalledByMenuItem()
 {
     //Do stuff here, like call your Editor Window instance, or execute another method, etc.
 }
 ```
+
+#### Menu Index Position / Priority
+- Where your button/option will be displayed based on its index.
+- See here how Unity's menu index system works: \
+[**Guide to Extending Unity Editor’s Menus**](https://blog.redbluegames.com/guide-to-extending-unity-editors-menus-b2de47a746db)
+
+
 
 ---
 
