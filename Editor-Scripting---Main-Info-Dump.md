@@ -465,8 +465,9 @@ Traditionally, building custom Editor windows and inspectors in Unity meant usin
 
 In UIElements, as a retained mode API, the idea is that you build your UI hierarchy of objects and let the system render it for you. This way, the system can optimize what it draws, and when it draws, leading to better overall performance. This paradigm also lets you decouple your hierarchy and styling from functionality, which results in a better separation of concerns and more approachable UI authoring for both artists and programmers.
 
-See **“UIElementsExample”-script** for a simple UIElements-based Editor Window:
-[https://drive.google.com/open?id=1q9-SB5Kxfuwo_8A6uHfvnNu2-SEdaSH2](https://drive.google.com/open?id=1q9-SB5Kxfuwo_8A6uHfvnNu2-SEdaSH2)
+See [**UIElementsExample.cs**](https://github.com/PabloSorribes/Yrgo-Editor-Scripting/blob/master/UnityProject/Yrgo-Editor-Scripting-Project/Assets/Lesson/Part_04%20-%20UIElements/UIElementsExample/Editor/UIElementsExample.cs) for a simple UIElements-based Editor Window:
+
+![UIElements - First Editor Window Test.gif](https://raw.githubusercontent.com/PabloSorribes/Yrgo-Editor-Scripting/master/UnityProject/Yrgo-Editor-Scripting-Project/Assets/Lesson/Part_04%20-%20UIElements/UIElementsExample/Showcase/UIElements%20-%20First%20Editor%20Window%20Test.gif)
 
 ---
 
