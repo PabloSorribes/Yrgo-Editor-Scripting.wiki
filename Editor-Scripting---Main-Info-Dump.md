@@ -246,31 +246,38 @@ using UnityEngine;
 
 public class EditorWindowExample_LiveCoding : EditorWindow
 {
-	private const string menuItemPath = "YRGO/My Editor Window Example_LiveCoding";
-	private static readonly string myWindowTitle = "My Editor Window Example_LiveCoding";
-	public string myString = "My awesome string";
-	[MenuItem(menuItemPath)]
-	public static void SetupWindow()
-	{
-		//Instantiate the window and set its size.
-		var window = GetWindow<EditorWindowExample_LiveCoding>(utility: false, title: myWindowTitle, focus: true);
+    private const string menuItemPath = "YRGO/My Editor Window Example_LiveCoding";
+    private static readonly string myWindowTitle = "My Editor Window Example_LiveCoding";
+    public string myString = "My awesome string";
 
-		window.minSize = new Vector2(400, 175);
-		window.maxSize = new Vector2(window.minSize.x + 10, window.minSize.y + 10);
-	}
+    [MenuItem(menuItemPath)]
+    public static void SetupWindow()
+    {
+        // Instantiate the window and set its size.
+        var window = GetWindow<EditorWindowExample_LiveCoding>(utility: false, title: myWindowTitle, focus: true);
 
-	private void OnGUI()
-	{
-		//Draw your custom stuff here
-		//Draw some buttons
-		if (GUILayout.Button("Do something"))
-		{
-		}
+        window.minSize = new Vector2(400, 175);
+        window.maxSize = new Vector2(window.minSize.x + 10, window.minSize.y + 10);
+    } 
 
-		if (GUILayout.Button("Do another thing"))
-		{
-		}
-	}
+    private void OnGUI()
+    {
+        // Draw your custom stuff here, eg:
+
+        // Draw the string field
+        GUIContent myStringLabel = new GUIContent(text: "My String: ", tooltip: "What's your string all about?");
+        myString = EditorGUILayout.TextField(myStringLabel, myString);
+
+        // Draw some buttons
+        if (GUILayout.Button("Do something"))
+        {
+        }
+
+        if (GUILayout.Button("Do another thing"))
+        {
+        }
+    }
+}
 ```
 
 ---
