@@ -116,9 +116,9 @@ Here are a few examples of things that can be made with editor scripting:
 Ok, let’s go over the basics. What’s needed for writing Editor Code?
 
 ### “Editor”-folder namespace
-- *Alla editor script måste ligga i en mapp som heter “Editor”. Annars kommer din build att misslyckas när du ska bygga ut ditt spel.*
+- All editor scripts need to be in a folder called "Editor", else your build will fail when you try to build the game.
 - Platform dependent compilation
-  - *Använd dessa statements för att ha Editor-kod i dina Game-scripts, men som bara kompileras om du är i Editorn.*
+  - Use this `#if`-statements to have Editor-code in your Runtime Scripts. The `#if`-statements ensure that the Editor code is only compiled while playing in the Editor.
 
 ```C#
 #if UNITY_EDITOR
