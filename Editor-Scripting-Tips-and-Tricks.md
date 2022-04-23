@@ -11,6 +11,8 @@
   - [Draw a collapsible Inspector Titlebar](#draw-a-collapsible-inspector-titlebar)
   - [Draw Default Properties, but exclude some of them](#draw-default-properties-but-exclude-some-of-them)
   - [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
+- [Checking for changes manually](#checking-for-changes-manually)
+  - [Check for changes in the Inspector - BeginChangeCheck() & EndChangeCheck()](#check-for-changes-in-the-inspector---beginchangecheck--endchangecheck)
 - [Undo](#undo)
   - [Recording changes to an object (eg. before changing values on a Transform-component or similar)](#recording-changes-to-an-object-eg-before-changing-values-on-a-transform-component-or-similar)
   - [Manually Perform an Undo or Redo through code](#manually-perform-an-undo-or-redo-through-code)
@@ -18,7 +20,9 @@
   - [Deleting an object from the Scene Hierarchy *with* Undo](#deleting-an-object-from-the-scene-hierarchy-with-undo)
   - [Add a Component *with* Undo](#add-a-component-with-undo)
   - [Change a Transform's parent *with* Undo](#change-a-transforms-parent-with-undo)
+  - [Undo Single Object Instantiation](#undo-single-object-instantiation)
   - [Saving and recalling an Undo-state](#saving-and-recalling-an-undo-state)
+  - [EditorUtility.SetDirty](#editorutilitysetdirty)
 - [Asset Management and File/Folder Traversal](#asset-management-and-filefolder-traversal)
   - [Browse to a Folder](#browse-to-a-folder)
   - [Get all files in a folder](#get-all-files-in-a-folder)
@@ -370,6 +374,30 @@ static void SetLayer(int selectedLayer)
 ```
 ---
 
+# Checking for changes manually
+
+## Check for changes in the Inspector - BeginChangeCheck() & EndChangeCheck()
+
+`BeginChangeCheck()` is a useful way to see if an inspector variable was changed between `BeginChangeCheck()` and `EndChangeCheck()`. Avoids you having to store each value manually and sums up if any of the variables between the two Check-statements has changed.
+
+
+```C#
+//Start checking for changes on the following values,
+//until it encounters an EndChangeCheck()
+EditorGUI.BeginChangeCheck();
+var myText = GUILayout.TextField(“myTextField”, GUILayout.Width(120));
+var myPos = GUILayout.Vector3Field(“myVectorField”, Vector3.zero);
+
+// If a variable was modified, EndChangeCheck() returns true, so we can do necessary behaviour, like storing the changes.
+if (EditorGUI.EndChangeCheck())
+{
+	//Store state of object with Undo.RecordObject()
+	//Modify values of your variables, etc
+}
+```
+
+---
+
 # Undo
 ## Recording changes to an object (eg. before changing values on a Transform-component or similar)
 
@@ -427,6 +455,16 @@ Undo.SetTransformParent(transformToChange, newParentTransform, worldPositionStay
 Undo.SetTransformParent(transformToChange, newParentTransform, worldPositionStays: false, "Changed transform parent - New WorldPosition based on newParentTransform's position");
 ```
 
+## Undo Single Object Instantiation
+
+Use `Undo.IncrementCurrentGroup()` when you want to manually separate several undos into separate undo steps.
+
+```C#
+Undo.IncrementCurrentGroup();
+obj = (GameObject)EditorUtility.InstantiatePrefab(prefab);
+Undo.RegisterCreatedObjectUndo(obj, "Create " + obj.name);
+```
+
 ## Saving and recalling an Undo-state
 
 ```C#
@@ -439,6 +477,16 @@ lastUndoGroupIndex = Undo.GetCurrentGroup()
 Undo.RevertAllDownToGroup(lastUndoGroupIndex)
 ```
 
+## EditorUtility.SetDirty
+> **Basically obsolete**
+
+Use `SerializedObject.FindProperty`, `SerializedObject.Update`, `EditorGUILayout.PropertyField`, and `SerializedObject.ApplyModifiedProperties` when using a custom editor to modify serialized properties on a component or an asset.
+
+The only remaining use (which is used rarely) happens if a non-scene object is modified with other means and with no added undo entry. Use of this approach is unlikely.
+
+Unity uses the dirty flag internally to find changed assets that must be saved to disk.
+
+---
 
 # Asset Management and File/Folder Traversal
 
