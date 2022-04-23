@@ -1,5 +1,9 @@
 # Editor Scripting Tips and Tricks
 
+A collection of Code Snippets and quick tips on how you can draw and perform different Editor-related things.
+
+---
+
 - [Editor Scripting Tips and Tricks](#editor-scripting-tips-and-tricks)
 - [How to Draw stuff](#how-to-draw-stuff)
   - [Create default editor in Editor Window](#create-default-editor-in-editor-window)
