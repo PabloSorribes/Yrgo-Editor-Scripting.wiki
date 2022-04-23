@@ -11,6 +11,7 @@
   - [Draw a collapsible Inspector Titlebar](#draw-a-collapsible-inspector-titlebar)
   - [Draw Default Properties, but exclude some of them](#draw-default-properties-but-exclude-some-of-them)
   - [Draw a Tag or Layer Dropdown](#draw-a-tag-or-layer-dropdown)
+  - [Draw an image](#draw-an-image)
 - [Checking for changes manually](#checking-for-changes-manually)
   - [Check for changes in the Inspector - BeginChangeCheck() & EndChangeCheck()](#check-for-changes-in-the-inspector---beginchangecheck--endchangecheck)
 - [Undo](#undo)
@@ -376,6 +377,40 @@ static void SetLayer(int selectedLayer)
         go.layer = selectedLayer;
 }
 ```
+
+---
+
+## Draw an image
+
+The image you want to draw needs to be a Texture2D-asset, ie. it should be set to "Sprite (2D and UI).
+![image](https://user-images.githubusercontent.com/10932943/164872767-ad0d44c7-0f54-4bb0-b11a-3834cb874555.png)
+
+
+This is the easiest way to draw an image. It auto-layouts, but you'll have less control.
+
+```C#
+private void OnGUI()
+{
+    GUILayout.Box(myTexture2D);
+}
+```
+
+If you want more control over size etc, you'll have to work with [GUI.DrawTexture](https://docs.unity3d.com/ScriptReference/GUI.DrawTexture.html).
+
+```C#
+private void OnGUI()
+{
+    // Get the image
+    Texture2D sourceImage = (Texture2D)AssetDatabase.LoadMainAssetAtPath("Assets/Textures/YourTexture.png");
+
+    // Create a Rect which starts at the top left of the window and is 600x150 pixels big.
+    Rect imageRect = new Rect(0f,0f, 600f, 150f);
+
+    // Draw the image
+    GUI.DrawTexture(imageRect, sourceImage, ScaleMode.StretchToFill);
+}
+```
+
 ---
 
 # Checking for changes manually
