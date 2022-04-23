@@ -14,7 +14,7 @@
 - [Undo](#undo)
   - [Recording changes to an object (eg. before changing values on a Transform-component or similar)](#recording-changes-to-an-object-eg-before-changing-values-on-a-transform-component-or-similar)
   - [Manually Perform an Undo or Redo through code](#manually-perform-an-undo-or-redo-through-code)
-  - [Creating / Instantiating an object *with* Undo](#creating--instantiating-an-object-with-undo)
+  - [Creating / Instantiating a Prefab *with* Undo](#creating--instantiating-a-prefab-with-undo)
   - [Deleting an object from the Scene Hierarchy *with* Undo](#deleting-an-object-from-the-scene-hierarchy-with-undo)
   - [Add a Component *with* Undo](#add-a-component-with-undo)
   - [Change a Transform's parent *with* Undo](#change-a-transforms-parent-with-undo)
@@ -395,10 +395,19 @@ Undo.PerformUndo();
 Undo.PerformRedo();
 ```
 
-## Creating / Instantiating an object *with* Undo
+## Creating / Instantiating a Prefab *with* Undo
 ```C#
+// This will instantiate a Prefab-instance and parent it to "transform".
+// Using this method you'll keep the connection to the Prefab-asset,
+// ie. changes to the Prefab-asset will propagate to this instance.
+GameObject myPrefabInstance = (GameObject)PrefabUtility.InstantiatePrefab(myPrefabAsset, parentTransform);
+UnityEditor.Undo.RegisterCreatedObjectUndo(myPrefabInstance, "Instantiated a Prefab-instance");
+
+// This will instantiate a clone of the prefab, 
+// ie. it will lose the connection to the Prefab-asset
+// and no changes will propagate.
 GameObject instantiatedObject = Instantiate(sourcePrefab, transform);
-UnityEditor.Undo.RegisterCreatedObjectUndo(instantiatedObject, "Created obj");
+UnityEditor.Undo.RegisterCreatedObjectUndo(instantiatedObject, "Created obj clone");
 ```
 
 ## Deleting an object from the Scene Hierarchy *with* Undo
