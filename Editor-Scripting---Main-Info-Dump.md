@@ -62,7 +62,6 @@ https://pablosorribes.com
   - [AssetPreview.GetAssetPreview(asset: myAsset)](#assetpreviewgetassetpreviewasset-myasset)
 - [Misc Editor Code](#misc-editor-code)
   - [Capture Keyboard Input in Editor Windows (ie. make shortcuts)](#capture-keyboard-input-in-editor-windows-ie-make-shortcuts)
-  - [UnityEditorInternal.ReorderableList](#unityeditorinternalreorderablelist)
   - [Translate Screen Mouse Coords to World Coords](#translate-screen-mouse-coords-to-world-coords)
   - [Saving settings persistently for Editor Scripts](#saving-settings-persistently-for-editor-scripts)
   - [“typeof()” and “nameof()”](#typeof-and-nameof)
@@ -691,21 +690,7 @@ private void OnGUI()
 }
 ```
 
-## UnityEditorInternal.ReorderableList
-
-**MAY NOT BE NEEDED ANYMORE, SINCE ARRAYS ARE REORDERABLE SINCE UNITY 2021.X**
-
-> **WARNING:** Use at your own risk, there is no guarantee that the classes within `UnityEditorInternal` won't change randomly on an update.
-
-Have to include the `UnityEditorInternal`-namespace to make a `ReorderableList`
-
-A `ReorderableList` is a very fancy implementation to inspect array type variables. Notice that we are adding `using UnityEditorInternal;` at the very top. `ReorderableList` is not usually exposed to the public yet and everything placed in UnityEditorInternal may change until Unity thinks it is ready. But the ReorderableList is so useful that I wanted to demonstrate how to use it here
-
-See “Editor Scripting for n00bs”-tutorial (36:22-40:00) \
-[https://youtu.be/9bHzTDIJX_Q?t=2182](https://youtu.be/9bHzTDIJX_Q?t=2182)
-
-Also see “PistonE04PatternEditor.cs” in the [referenced project](http://letscodegames.com/ ) for how to set it up.
-
+---
 
 ## Translate Screen Mouse Coords to World Coords
 ```C#
@@ -713,7 +698,7 @@ Event e = Event.current;
 Ray r = Camera.current.ScreenPointToRay(new Vector3(e.mousePosition.x, -e.mousePosition.y + Camera.current.pixelHeight));
 Vector3 mousePos = r.origin;
 ```
-Source (“Step 11”):
+Source (“Step 11”): \
 [Tutsplus](https://code.tutsplus.com/tutorials/how-to-add-your-own-tools-to-unitys-editor--active-10047)
 
 
