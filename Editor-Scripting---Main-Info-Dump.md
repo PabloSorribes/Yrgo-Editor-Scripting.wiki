@@ -285,8 +285,12 @@ A term which is used a lot in Editor Scripting is “label”. So what is a labe
 Well it’s basically the variable name you’d get from the “normal” Unity Inspector. Only in Editor Scripting you can define the name of the variable to be whatever you want, as well as easily add a tooltip to it.
 
 #### Example: Create a label for a string variable
+![EditorScripting_Example_Label + Tooltip](https://user-images.githubusercontent.com/10932943/164836970-6f069049-a74a-4998-bb01-75f5571093cd.png)
+
 ```C#
 //Put this code into an Editor Window to see how it looks
+
+string myString = "My awesome string";
 
 private void OnGUI()
 {
@@ -297,9 +301,6 @@ private void OnGUI()
     myString = EditorGUILayout.TextField(label: myStringLabel, text: myString);
 }
 ```
-
-Result:
-[https://drive.google.com/open?id=1-Ge8Ipw7z6G9JJfb0uZlXVkKmmKkmTMp](https://drive.google.com/open?id=1-Ge8Ipw7z6G9JJfb0uZlXVkKmmKkmTMp)
 
 ---
 
