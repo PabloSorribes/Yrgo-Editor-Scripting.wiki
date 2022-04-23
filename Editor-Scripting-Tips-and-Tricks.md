@@ -9,7 +9,10 @@ A collection of Code Snippets and quick tips on how you can draw and perform dif
   - [Create default editor in Editor Window](#create-default-editor-in-editor-window)
   - [Add space between elements of you GUI](#add-space-between-elements-of-you-gui)
   - [Vertical and Horizontal Control Groups (make stuff auto-align vertically vs horizontally)](#vertical-and-horizontal-control-groups-make-stuff-auto-align-vertically-vs-horizontally)
-  - [Toolbar Tab Buttons](#toolbar-tab-buttons)
+  - [Layout tips: Format your inspector’s text and styles](#layout-tips-format-your-inspectors-text-and-styles)
+  - [Layout tips: Make labels easily using GUIContent](#layout-tips-make-labels-easily-using-guicontent)
+  - [Draw a clickable Button](#draw-a-clickable-button)
+  - [Draw Toolbar Tab Buttons](#draw-toolbar-tab-buttons)
   - [Draw a selection grid](#draw-a-selection-grid)
   - [Draw a ScrollView (add scroll bars)](#draw-a-scrollview-add-scroll-bars)
   - [Draw a collapsible Inspector Titlebar](#draw-a-collapsible-inspector-titlebar)
@@ -29,12 +32,27 @@ A collection of Code Snippets and quick tips on how you can draw and perform dif
   - [Saving and recalling an Undo-state](#saving-and-recalling-an-undo-state)
   - [EditorUtility.SetDirty](#editorutilitysetdirty)
 - [Asset Management and File/Folder Traversal](#asset-management-and-filefolder-traversal)
-  - [Browse to a Folder](#browse-to-a-folder)
+  - [AssetDatabase - Load an asset](#assetdatabase---load-an-asset)
+  - [AssetDatabase - Find files and handle Paths](#assetdatabase---find-files-and-handle-paths)
   - [Get all files in a folder](#get-all-files-in-a-folder)
+  - [Get the AssetPreview-image](#get-the-assetpreview-image)
   - [Auto-setup imported assets](#auto-setup-imported-assets)
 - [Editor Window - Tips and Tricks](#editor-window---tips-and-tricks)
   - [Editor Window Links](#editor-window-links)
   - [Ensure that your window gets repainted / updated even when not hovering over it](#ensure-that-your-window-gets-repainted--updated-even-when-not-hovering-over-it)
+- [Gizmos](#gizmos)
+- [Input and getting Events (Keyboard Shortcuts)](#input-and-getting-events-keyboard-shortcuts)
+  - [Capture Keyboard Input in Editor Windows (ie. make shortcuts)](#capture-keyboard-input-in-editor-windows-ie-make-shortcuts)
+  - [Translate Screen Mouse Coords to World Coords](#translate-screen-mouse-coords-to-world-coords)
+- [Saving settings persistently for Editor Scripts](#saving-settings-persistently-for-editor-scripts)
+- [Misc Editor Scripting Tips](#misc-editor-scripting-tips)
+  - [Selection - How to set and get the Selected Objects](#selection---how-to-set-and-get-the-selected-objects)
+  - [EditorUtility.DisplayDialog()](#editorutilitydisplaydialog)
+  - [Draw default inspector, but draw some of the elements by yourself](#draw-default-inspector-but-draw-some-of-the-elements-by-yourself)
+  - [Serialized Classes: Use custom classes as variables in other classes](#serialized-classes-use-custom-classes-as-variables-in-other-classes)
+  - [“typeof()” and “nameof()”](#typeof-and-nameof)
+    - [typeof()](#typeof)
+    - [nameof()](#nameof)
 
 # How to Draw stuff
 
@@ -52,6 +70,7 @@ myEditorInstance.OnInspectorGUI();
 ---
 
 ## Add space between elements of you GUI
+
 Useful for spacing out different elements and make your GUI easier to use.
 
 ```C#
@@ -93,7 +112,7 @@ void OnGUI()
 {
     // Method 01:
     // Starts a vertical group
-    GUILayout.BeginVertical("box");
+    GUILayout.BeginVertical(GUI.skin.box);
 
     GUILayout.Button("I'm the top button");
     GUILayout.Button("I'm the bottom button");
@@ -118,7 +137,7 @@ void OnGUI()
 {
     // Method 01:
     // Starts a Horizontal group
-    GUILayout.BeginHorizontal("box");
+    GUILayout.BeginHorizontal(GUI.skin.box);
 
     GUILayout.Button("I'm the left button");
     GUILayout.Button("I'm the right button");
@@ -141,10 +160,49 @@ void OnGUI()
 
 ---
 
-## Toolbar Tab Buttons
+## Layout tips: Format your inspector’s text and styles
+
+Check the “EditorStyles”-class. It is usually used together with the functions that create controls (labels, text, etc) in the GUILayout and EditorGUILayout-classes. Eg:
+
+```C#
+//Makes a label text with a **bold **font
+GUILayout.Label(“My Bold Label”, EditorStyles.boldLabel);
+```
+
+---
+
+## Layout tips: Make labels easily using GUIContent
+
+```C#
+public string myString;
+
+private void OnGUI()
+{
+    //Create the label text with a tooltip.
+    GUIContent myStringLabel = new GUIContent(text:"My String: ", tooltip:"What's your string all about?");
+
+    //Create a text field, supply it with the label you created and insert the value it is supposed to write out and apply to the string-variable
+    myString = EditorGUILayout.TextField(myStringLabel, myString);
+}
+```
+
+---
+
+## Draw a clickable Button
+
+```C#
+if (GUILayout.Button("My button text"))
+{
+   //OnClickedButton-code runs here.
+}
+```
+
+---
+
+## Draw Toolbar Tab Buttons
+
 Make tab buttons, to flip between different settings/views.
 
-**Showcase:**  
 ![EditorGUILayout Toolbar()_Showcase](https://user-images.githubusercontent.com/10932943/117572788-c8010f00-b0d4-11eb-8f83-e1db44eed525.gif)
 
 ```C#
@@ -533,17 +591,35 @@ Unity uses the dirty flag internally to find changed assets that must be saved t
 
 # Asset Management and File/Folder Traversal
 
-## Browse to a Folder
-[EditorUtility.OpenFolderPanel](https://docs.unity3d.com/ScriptReference/EditorUtility.OpenFolderPanel.html)
+Check these classes, they're really useful for loading data in different ways:
+*   [Resources](https://docs.unity3d.com/ScriptReference/Resources.html)
+*   [AssetDatabase](https://docs.unity3d.com/ScriptReference/AssetDatabase.html)
+*   [FileUtil](https://docs.unity3d.com/ScriptReference/FileUtil.html)
+
+---
+
+## AssetDatabase - Load an asset
 
 ```C#
-string path = EditorUtility.OpenFolderPanel("Load png Textures", "", "");
-string[] files = Directory.GetFiles(path);
+// Loading the main asset
+Object myAsset = AssetDatabase.LoadMainAssetAtPath("Assets/Textures/YourTexture.png");
 
-foreach (string file in files)
-    if (file.EndsWith(".png"))
-        File.Copy(file, EditorApplication.currentScene);
+// Load a specific type of asset
+Texture2D myAsset = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/YourTexture.png");
 ```
+
+---
+
+## AssetDatabase - Find files and handle Paths
+
+```C#
+// Find all assets with a certain name or of a certain type, inside the folderPath 
+string[] guids = AssetDatabase.FindAssets($"{filter}", new string[] { folderPath });
+
+// Convert an Asset's internal GUID to its path
+string path = AssetDatabase.GUIDToAssetPath(guid);
+```
+
 ---
 
 ## Get all files in a folder
@@ -592,6 +668,32 @@ private static CatchphraseCategoryData[] GetCategoryDatas(string charName)
     return categories.ToArray();
 }
 ```
+
+---
+
+## Get the AssetPreview-image
+Get a `Texture2D` of the Preview Image that Unity automatically renders in the Project Window, which you then can use to display in other places or Editors.
+
+```C#
+// How to load and get teh previewImage
+Object myAsset = AssetDatabase.LoadMainAssetAtPath("Assets/Textures/YourTexture.png");
+Texture2D previewImage = AssetPreview.GetAssetPreview(asset: myAsset);
+
+// Add it to a GUIContent, for other controls
+GUIContent myGUIContentWithImage = new GUIContent(image: previewImage);
+
+## Browse to a Folder
+[EditorUtility.OpenFolderPanel](https://docs.unity3d.com/ScriptReference/EditorUtility.OpenFolderPanel.html)
+
+```C#
+string path = EditorUtility.OpenFolderPanel("Load png Textures", "", "");
+string[] files = Directory.GetFiles(path);
+
+foreach (string file in files)
+    if (file.EndsWith(".png"))
+        File.Copy(file, EditorApplication.currentScene);
+```
+
 ---
 
 ## Auto-setup imported assets
@@ -667,5 +769,190 @@ private void OnInspectorUpdate()
     this.Repaint();
 }
 ```
+
 ---
 
+# Gizmos
+
+Draw your own help text and color your triggers for easier use of the Editor when doing Level Design.
+[DrawColliderGizmo script + test scene](https://drive.google.com/open?id=1QgT4FoUCQWHgTDwMln3ZiSwAxy51SVgn )
+
+```C#
+private void DrawBoxColliderGizmo(Color gizmoBoxColor)
+{
+    //Get a reference to the Box Collider
+    //which we'll use as a base for drawing the gizmo-box.
+    var boxCollider = GetComponent<BoxCollider>();
+
+    //Save the color in a temporary variable to not overwrite changes in the inspector.
+    var color = gizmoBoxColor;
+
+    // This makes it so that all Gizmo-drawing "originates" from `this.transform`,
+    // So Vector3.zero (for position) will be at `this.transform.position`.
+    // It also ensures that the gizmo will follow the rotation and position of the object.
+    Gizmos.matrix = this.transform.localToWorldMatrix;
+
+    //Draws the edges of the BoxCollider
+    Gizmos.color = color;
+    Gizmos.DrawWireCube(Vector3.zero, boxCollider.size);
+
+    //Draws the sides/insides of the BoxCollider, with a tint to the original color.
+    color.a = 0.3f;
+    Gizmos.color = color;
+    Gizmos.DrawCube(Vector3.zero, boxCollider.size);
+}
+
+private void OnDrawGizmos()
+{
+    DrawBoxColliderGizmo(Color.red);
+}
+
+private void OnDrawGizmosSelected()
+{
+    DrawBoxColliderGizmo(Color.yellow);
+}
+```
+
+---
+
+# Input and getting Events (Keyboard Shortcuts)
+
+## Capture Keyboard Input in Editor Windows (ie. make shortcuts)
+
+Run the code for input checks in the `OnGUI()`-function, else it will fail.
+
+```C#
+private void HandleKeyboardInput()
+{
+	//If we press escape while the Window is focused, we Close it.
+	if (Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
+	{
+		Debug.Log("ESC!");
+		this.Close();
+	}
+}
+
+private void OnGUI()
+{
+    HandleKeyboardInput();
+}
+```
+
+---
+
+## Translate Screen Mouse Coords to World Coords
+```C#
+Event e = Event.current;
+Ray r = Camera.current.ScreenPointToRay(new Vector3(e.mousePosition.x, -e.mousePosition.y + Camera.current.pixelHeight));
+Vector3 mousePos = r.origin;
+```
+Source (“Step 11”): \
+[Tutsplus](https://code.tutsplus.com/tutorials/how-to-add-your-own-tools-to-unitys-editor--active-10047)
+
+---
+
+# Saving settings persistently for Editor Scripts
+
+```C#
+//EditorPrefs is the same as PlayerPrefs but it only works in the editor
+//This way you can store variables persistantly even if you close the editor
+//Set a custom float
+EditorPrefs.SetFloat( "MyStoredValue", 1f);
+
+//Get current float value
+EditorPrefs.GetFloat( "MyStoredValue");
+
+//Get current float value.
+//Define what default float value to return if the key is not in the storage.
+EditorPrefs.GetFloat( "MyStoredValue", 0f);
+```
+
+**New in 2019:**
+**SettingsProvider**
+Seems to be a replacement for EditorPrefs and PlayerPrefs. If you like, do more research on that over here:
+
+- [Unity Manual - SettingsProvider](https://docs.unity3d.com/ScriptReference/SettingsProvider.html)
+
+---
+
+# Misc Editor Scripting Tips
+
+Some more tips on how to do Editor Scripting things.
+
+---
+
+## Selection - How to set and get the Selected Objects
+
+```C#
+//The selected gameObjects:
+var selectedObjects = Selection.gameObjects;
+
+//The top-roots of the selection (excluding prefabs)
+var selectedTopLevelObjects = Selection.transforms;
+
+//The actual selection (ie. you can set your own selection if you want to)
+var myCustomSelectionArray = [someArray];
+var actualUserSelection = Selection.objects;
+
+//Set the selection to your custom selection.
+Selection.objects = myCustomSelectionArray;
+```
+
+---
+
+## EditorUtility.DisplayDialog()
+
+Make a simple popup-check for asking the user if they really want to do a specific task (eg. “Do you really want to remove this item?”)
+
+```C#
+//Make a Popup dialogue which you can use to display important info to your user.
+EditorUtility.DisplayDialog(title: "No objects selected!",
+    message: "You have to select some objects to be able to change their state!",
+    ok: "Ok, I'll select some objects :)");
+return;
+```
+
+---
+
+## Draw default inspector, but draw some of the elements by yourself
+
+Use the tag “HideInInspector” above your field:
+
+```C#
+public class MyBehaviour : Monobehaviour
+{
+    public int myNormallyDrawnVariable;
+
+    [HideInInspector]
+    public int myCustomDrawnVariable;
+}
+```
+
+---
+
+## Serialized Classes: Use custom classes as variables in other classes
+
+Create a class and add the `[System.Serializeable]`-tag to it. This will make unity draw it in your inspectors.
+
+```C#
+[System.Serializeable]
+public class MyClass
+{
+	public string myString;
+	public int myInt
+}
+```
+
+---
+
+## “typeof()” and “nameof()”
+
+### typeof()
+
+Used when casting etc. In this context it is mostly used for defining the Monobehaviour that a Custom Editor is supposed to look at.
+
+### nameof()
+
+Use variable's and classe's name for your property strings → if you update (ie. rename) the variabelname, the UI will update automatically and you avoid errors. Good while developing and debugging a plugin.
+
+---

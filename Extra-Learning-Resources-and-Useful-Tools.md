@@ -10,6 +10,7 @@ Here's a collection of links to some useful learning material and free tools whi
   - [HelperMethods](#helpermethods)
   - [Editor Scene Hierarchy Traversal - Scene Traversal API](#editor-scene-hierarchy-traversal---scene-traversal-api)
   - [SerializedPropertyExtensions](#serializedpropertyextensions)
+  - [SetRandomRotationForObjects - Editor Window](#setrandomrotationforobjects---editor-window)
 
 ---
 
@@ -128,5 +129,20 @@ Really helpful functions and sorters for traversing the scene hierarchy. I’ve 
 [Link to script](https://github.com/PabloSorribes/Unity-Tools-and-Helpers/blob/master/Assets/Scripts/ExtensionMethods%2C%20Helpers%20%26%20Utilities/SerializedProperty%20Helpers/Editor/SerializedPropertyExtensions.cs)
 *   Extension class for SerializedProperties
 *   See also: [http://answers.unity3d.com/questions/627090/convert-serializedproperty-to-custom-class.html](http://answers.unity3d.com/questions/627090/convert-serializedproperty-to-custom-class.html)
+
+---
+
+## SetRandomRotationForObjects - Editor Window
+Assign Random Rotation for objects with this simple Editor Wndow-script.
+
+It rotates the chosen objects around one or more axises with X-amount of degrees
+
+Uses: Could be used for level design or similar, when you want to make stuff more random and avoid the copy-paste-symptoms.
+
+See code file for reference:
+
+[SetRandomRotationForObjects.cs](https://github.com/PabloSorribes/Yrgo-Editor-Scripting/blob/master/UnityProject/Yrgo-Editor-Scripting-Project/Assets/Lesson/Part_05%20-%20Advanced%20%26%20Misc/SetRandomRotationForObjects/Editor/SetRandomRotationForObjects.cs)
+
+![SetRandomRotationForObjects.gif](https://raw.githubusercontent.com/PabloSorribes/Yrgo-Editor-Scripting/master/UnityProject/Yrgo-Editor-Scripting-Project/Assets/Lesson/Part_05%20-%20Advanced%20%26%20Misc/SetRandomRotationForObjects/Showcase/SetRandomRotationForObjects.gif)
 
 ---
