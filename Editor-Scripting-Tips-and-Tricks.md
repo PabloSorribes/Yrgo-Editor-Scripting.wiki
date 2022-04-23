@@ -32,7 +32,7 @@
 ## Create default editor in Editor Window
 Create the inspector/editor for an object. 
 Can be used to display and modify the object's values from inside an Editor Script
-```cs
+```C#
 // targetObject could be a ScriptableObject that you've loaded into your Editor Window, or a reference to a gameObject with a MonoBehaviour on, etc. 
 UnityEditor.Editor.CreateEditor(targetObject)
 ```
@@ -41,7 +41,7 @@ UnityEditor.Editor.CreateEditor(targetObject)
 ## Add space between elements of you GUI
 Useful for spacing out different elements and make your GUI easier to use.
 
-```cs
+```C#
 // Creates a space of 20 pixels, either vertically or horizontally depending on if you're in a Vertical / Horizontal Control Group. 
 GUILayout.Space(20f);
 
@@ -75,7 +75,7 @@ Horizontal
 - [GUILayout.EndHorizontal](https://docs.unity3d.com/ScriptReference/GUILayout.EndHorizontal.html)
 
 **Vertical Example:**
-```cs
+```C#
 void OnGUI()
 {
     // Method 01:
@@ -100,7 +100,7 @@ void OnGUI()
 ```
 
 **Horizontal Example:**
-```cs
+```C#
 void OnGUI()
 {
     // Method 01:
@@ -134,7 +134,7 @@ Make tab buttons, to flip between different settings/views.
 **Showcase:**  
 ![EditorGUILayout Toolbar()_Showcase](https://user-images.githubusercontent.com/10932943/117572788-c8010f00-b0d4-11eb-8f83-e1db44eed525.gif)
 
-```cs
+```C#
 int selectedToolbarIndex = 0;
 string[] toolbarStrings = { "Option 0", "Option 1", "Option 2" };
 
@@ -169,7 +169,7 @@ private void OnGUI()
 
 ![GUILayout SelectionGrid()_Showcase](https://user-images.githubusercontent.com/10932943/117573437-1368ec80-b0d8-11eb-9286-15abefa85033.gif)
 
-```cs
+```C#
 int selectedGridIndex = 0;
 int elementsOnAxisX = 2;
 string[] gridStrings = {
@@ -207,7 +207,7 @@ See:
 - [BeginScrollView](https://docs.unity3d.com/ScriptReference/GUILayout.BeginScrollView.html)  
 - [EndScrollView](https://docs.unity3d.com/ScriptReference/GUILayout.EndScrollView.html)
 
-```cs
+```C#
 public void OnGUI()
 {
     GUILayout.BeginVertical(GUI.skin.box);
@@ -241,7 +241,7 @@ Draw a Titlebar like the ones that exist for all components (Transform, custom s
 
 ![EditorGUILayout InspectorTitlebar()_Showcase](https://user-images.githubusercontent.com/10932943/118256933-5814cf00-b4ae-11eb-95c8-adf2a62cf0e2.gif)
 
-```cs
+```C#
 private SerializedObject windowSerializedObject = null;
 private SerializedProperty gameObjectProp = null;
 
@@ -301,12 +301,12 @@ OnGUI()
 [Original Unity Answer](http://answers.unity.com/answers/903590/view.html)
 
 Function to use:  
-```cs
+```C#
 Editor.DrawPropertiesExcluding(serializedObject, stringArrayOfPropertiesToExclude)
 ```
 
 Example:
-```cs
+```C#
 [CustomEditor(typeof(MyClassIDontWantToSeeScriptIn))]
 public class ScriptlessEditor : Editor
 {
@@ -331,7 +331,7 @@ public class ScriptlessEditor : Editor
 [TagField](https://docs.unity3d.com/ScriptReference/EditorGUILayout.TagField.html)  
 [LayerField](https://docs.unity3d.com/ScriptReference/EditorGUILayout.LayerField.html)
 
-```cs
+```C#
 EditorGUILayout.TagField()
 EditorGUILayout.LayerField()
 ```
@@ -339,7 +339,7 @@ EditorGUILayout.LayerField()
 **Showcase:**  
 ![EditorGUILayout TagField()_LayerField()_Showcase](https://user-images.githubusercontent.com/10932943/117572962-b1a78300-b0d5-11eb-928e-fd07bca2e534.gif)
 
-```cs
+```C#
 string tagStr = "";
 int selectedLayer = 0;
 
@@ -374,12 +374,12 @@ static void SetLayer(int selectedLayer)
 ## Recording changes to an object (eg. before changing values on a Transform-component or similar)
 
 Function to use:
-```cs
+```C#
 UnityEditor.Undo.RecordObject(objectOrComponent, "Undo-operation name");
 ```
 
 Example:
-```cs
+```C#
 // Here we record the values of each transform that we're looping through before changing them. 
 // That way we can Undo the changes, and the changes also get recorded into the scene (so we can save them).
 foreach (Transform trans in Selection.transforms)
@@ -390,37 +390,37 @@ foreach (Transform trans in Selection.transforms)
 ```
 
 ## Manually Perform an Undo or Redo through code
-```cs
+```C#
 Undo.PerformUndo();
 Undo.PerformRedo();
 ```
 
 ## Creating / Instantiating an object *with* Undo
-```cs
+```C#
 GameObject instantiatedObject = Instantiate(sourcePrefab, transform);
 UnityEditor.Undo.RegisterCreatedObjectUndo(instantiatedObject, "Created obj");
 ```
 
 ## Deleting an object from the Scene Hierarchy *with* Undo
-```cs
+```C#
 UnityEditor.Undo.DestroyObjectImmediate(gameObject);
 ```
 
 ## Add a Component *with* Undo
-```cs
+```C#
 // Same as gameObject.AddComponent<TestScript>(), except you need to do it through the Undo-class.
 Undo.AddComponent<TestScript>(targetGameObject);
 ```
 
 ## Change a Transform's parent *with* Undo
-```cs
+```C#
 Undo.SetTransformParent(transformToChange, newParentTransform, worldPositionStays: true, "Changed transform parent - Keeping same WorldPosition");
 Undo.SetTransformParent(transformToChange, newParentTransform, worldPositionStays: false, "Changed transform parent - New WorldPosition based on newParentTransform's position");
 ```
 
 ## Saving and recalling an Undo-state
 
-```cs
+```C#
 int lastUndoGroupIndex;
 
 // Save the Undo-state like this (ie. before doing a bunch of changes)
@@ -436,7 +436,7 @@ Undo.RevertAllDownToGroup(lastUndoGroupIndex)
 ## Browse to a Folder
 [EditorUtility.OpenFolderPanel](https://docs.unity3d.com/ScriptReference/EditorUtility.OpenFolderPanel.html)
 
-```cs
+```C#
 string path = EditorUtility.OpenFolderPanel("Load png Textures", "", "");
 string[] files = Directory.GetFiles(path);
 
@@ -449,7 +449,7 @@ foreach (string file in files)
 ## Get all files in a folder
 
 **How to get all files in a folder:**
-```cs
+```C#
 // Function that gets the path of every file in the folder that you're looking for
 // Should NOT have a trailing forward slash, else it won't work 
 // eg. "TopFolder/SubFolder" = correct, "TopFolder/SubFolder/" = incorrect
@@ -470,7 +470,7 @@ private static string[] GetAllFilePathsAtFolder(string filter, string folderPath
 ```
 
 **Example Implementation:**
-```cs
+```C#
 // The folder that you wanna search in. Will probably need to be hardcoded, else it can be set by triggering a 
 // "Browse to Folder"-dialog, using EditorUtility.OpenFolderPanel()
 public static string CategoriesDataFolderPath => "Assets/TopFolder/SubFolder";
@@ -500,7 +500,7 @@ Use it to setup your models/audio clips/animations/prefabs/etc with any special 
 
 **Example:**
 
-```cs
+```C#
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -560,7 +560,7 @@ That's when you can use the built-in function [`OnInspectorUpdate()`](https://do
 
 Apparently this method is called less times than OnGUI or Update(), according to a comment in the example code in the [documentation page](https://docs.unity3d.com/ScriptReference/EditorWindow.OnInspectorUpdate.html). Not sure how true that is tho, since I haven't read it anywhere else.
 
-```cs
+```C#
 private void OnInspectorUpdate()
 {
     // Where "this" is an EditorWindow or a CustomEditor.
