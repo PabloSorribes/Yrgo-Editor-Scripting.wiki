@@ -23,8 +23,6 @@ https://pablosorribes.com
     - [Menu Items](#menu-items)
       - [Menu Index Position / Priority](#menu-index-position--priority)
   - [Custom Editors vs Editor Windows](#custom-editors-vs-editor-windows)
-        - [Custom Editors](#custom-editors)
-        - [Editor Windows](#editor-windows)
     - [How to: Make your own Custom Inspector (using a Custom Editor)](#how-to-make-your-own-custom-inspector-using-a-custom-editor)
       - [Prerequisites](#prerequisites)
       - [Basic Editor Example](#basic-editor-example)
@@ -158,11 +156,11 @@ private static void FunctionCalledByMenuItem()
 
 ## Custom Editors vs Editor Windows
 
-##### Custom Editors
+**Custom Editors**
 - Modifies one component.
 - Mostly used to draw your own Custom Inspector.
 
-##### Editor Windows
+**Editor Windows**
 - Are “stand-alone”, in that they don’t need an extra script to work.
 - Generally easier to set up.
 
@@ -170,6 +168,7 @@ private static void FunctionCalledByMenuItem()
 ### How to: Make your own Custom Inspector (using a Custom Editor)
 
 #### Prerequisites
+
 - 2 scripts
   - `Monobehaviour` (the component you want to draw)
     - Should **NOT** be inside an Editor-folder
@@ -179,9 +178,9 @@ private static void FunctionCalledByMenuItem()
 - The tag `[CustomInspector(typeof(YourMonobehaviourClassToInspect))]`
 - Write GUI-code in `public override void OnInpectorGUI()`
 
-
 #### Basic Editor Example
-Monobehaviour script to Edit:
+
+*Monobehaviour script to draw a Custom Inspector for:*
 
 ```C#
 using UnityEngine;
@@ -193,7 +192,8 @@ public class BasicBehaviour : MonoBehaviour
 }
 ```
 
-Editor Script:
+*Editor Script:*
+
 ```C#
 using UnityEngine;
 using UnityEditor;
@@ -201,23 +201,30 @@ using UnityEditor;
 [CustomEditor(typeof(BasicBehaviour))]
 public class BasicCustomInspector : Editor
 {
-	public override void OnInspectorGUI()
-	{
-		//Draw default Unity-inspector
-		base.OnInspectorGUI();
+    public override void OnInspectorGUI()
+    {
+        // Calling Update before you apply any changes ensures that 
+        // it actually represents the most recent version of the data.
+        serializedObject.Update();
 
-		//Get a reference to your Monobehaviour
-		BasicBehaviour script = (BasicBehaviour)target;
+        // Draw default Unity-inspector
+        base.OnInspectorGUI();
 
-		//Draw some buttons
-		if (GUILayout.Button("Do something"))
-		{
-		}
+        // Get a reference to your Monobehaviour
+        BasicBehaviour script = (BasicBehaviour)target;
 
-		if (GUILayout.Button("Do another thing"))
-		{
-		}
-	}
+        // Draw some buttons
+        if (GUILayout.Button("Do something"))
+        {
+        }
+
+        if (GUILayout.Button("Do another thing"))
+        {
+        }
+
+        // Records any changes made and writes them back to the file on disk.
+        serializedObject.ApplyModifiedProperties();
+    }
 }
 ```
 
