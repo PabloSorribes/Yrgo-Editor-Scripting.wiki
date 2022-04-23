@@ -38,8 +38,12 @@ Create the inspector/editor for an object.
 Can be used to display and modify the object's values from inside an Editor Script
 ```C#
 // targetObject could be a ScriptableObject that you've loaded into your Editor Window, or a reference to a gameObject with a MonoBehaviour on, etc. 
-UnityEditor.Editor.CreateEditor(targetObject)
+Editor myEditorInstance = UnityEditor.Editor.CreateEditor(targetObject);
+
+// This is how you draw the inspector in your UI.
+myEditorInstance.OnInspectorGUI();
 ```
+
 ---
 
 ## Add space between elements of you GUI
