@@ -404,7 +404,6 @@ currentObject.SetActive(false);
 ### Undo Single Object Instantiation
 
 Use `Undo.IncrementCurrentGroup()` when you want to manually separate several undos into separate undo steps.
-Use `Undo.IncrementCurrentGroup()` when you want to manually separate several undos into separate undo steps.
 
 ```C#
 Undo.IncrementCurrentGroup();
