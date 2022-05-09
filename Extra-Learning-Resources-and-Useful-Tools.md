@@ -36,6 +36,10 @@ Here's a collection of links to some useful learning material and free tools whi
   *   Video starts at the Gizmo-stuff: [https://youtu.be/9bHzTDIJX_Q?t=400](https://youtu.be/9bHzTDIJX_Q?t=400)
   *   Entire source code: [http://letscodegames.com/](http://letscodegames.com/)
 
+**How SerializedObject.Update() and SerializedObject.ApplyModifiedProperties() actually work**
+  *   Great answer to how serializedObject.Update() and ApplyModifiedProperties() work:
+  *   [http://answers.unity.com/answers/1455639/view.html)](http://answers.unity.com/answers/1455639/view.html)
+
 
 **Menu Item: Menu Index Position / Priority**
   *   Unity Menu Items Priority List - Guide to Extending Unity Editor’s Menus
